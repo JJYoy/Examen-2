@@ -11,10 +11,6 @@ API mínima en Laravel para registrar reservas de tours con salidas, cupos limit
 - **Pruebas:** PHPUnit 12 (integrado en el proyecto)
 - **Endpoint:** `POST /reservas`
 
-La explicación completa del diseño, las relaciones, las transacciones y las posibles preguntas del profesor está en:
-
-**[docs/GUIA_EXPLICACION_EXAMEN.md](docs/GUIA_EXPLICACION_EXAMEN.md)**
-
 ---
 
 ## Requisitos
@@ -132,7 +128,7 @@ Errores:
 | `404` | El cliente no existe al momento de procesar |
 | `500` | Error inesperado del servidor |
 
-La URL es exactamente `/reservas`, **no** `/api/reservas`: en `bootstrap/app.php` las rutas API se cargan con `apiPrefix: ''` porque así lo exige el enunciado.
+La URL es exactamente `/reservas`: la ruta está registrada en `routes/web.php` y se excluyó de la validación CSRF en `bootstrap/app.php`, porque es un endpoint JSON sin formulario.
 
 ---
 
@@ -176,9 +172,8 @@ database/migrations/
 ├── 2026_11_26_000005_create_reservas_table.php
 └── 2026_11_26_000006_create_items_reserva_table.php
 
-routes/api.php
+routes/web.php
 tests/Feature/ReservaTest.php
-docs/GUIA_EXPLICACION_EXAMEN.md
 ```
 
 ---
