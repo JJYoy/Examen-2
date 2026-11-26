@@ -44,6 +44,7 @@ class ReservaTest extends TestCase
 
         foreach ($reserva->itemsReserva as $item) {
             $this->assertEquals('10000.00', $item->precio_unitario);
+            $this->assertEquals(20000, $item->subtotal());
         }
 
         $this->assertSame(3, $salidaUno->fresh()->cupos_disponibles);

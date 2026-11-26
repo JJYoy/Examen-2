@@ -54,6 +54,7 @@ class ReservaController extends Controller
                     'salida_id' => $item->salida_id,
                     'cantidad_personas' => $item->cantidad_personas,
                     'precio_unitario' => $item->precio_unitario,
+                    'subtotal' => $item->subtotal(),
                 ])->all(),
             ],
         ], 201);
